@@ -149,6 +149,6 @@ Push a tag that matches the version in `typst.toml` (e.g. `v0.1.0`). The release
 
 ## License
 
-CC BY-SA 3.0. See [LICENSE](LICENSE).
+The package is MIT licensed, see [LICENSE](LICENSE). The starter files in `template/` are MIT-0: copy them into your own documents without keeping a notice.
 
-The SAMK logo and cover art in `src/cover.svg` come from SAMK's official Word template and remain SAMK's property.
+The SAMK logo and cover art in `src/cover.svg` come from SAMK's official Word template. They are SAMK's trademarks and are not covered by the license.

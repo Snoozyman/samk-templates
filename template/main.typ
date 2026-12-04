@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT-0
+// SAMK thesis starter; this file is yours to change.
 #import "@local/samk-templates:0.1.0": *
 
 #show: thesis.with(

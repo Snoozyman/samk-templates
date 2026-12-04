@@ -3,12 +3,14 @@ name = "samk-templates"
 version = "0.1.0"
 entrypoint = "src/lib.typ"
 authors = ["Mikko Tuomikoski"]
-license = "CC-BY-SA-3.0"
+license = "MIT"
 description = "Satakunta University of Applied Sciences (SAMK) thesis template for Typst."
 repository = "https://github.com/Snoozyman/samk-templates"
 keywords = ["thesis", "opinnäytetyö", "samk", "template", "university", "applied-sciences"]
 categories = ["thesis"]
 compiler = "0.15.0"
+# Not part of the package: tooling.
+exclude = ["scripts", ".github"]
 
 [template]
 path = "template"
