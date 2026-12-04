@@ -1,13 +1,14 @@
 [package]
-name = "samk-thesis"
+name = "samk-templates"
 version = "0.1.0"
-entrypoint = "lib.typ"
-authors = ["SAMK template contributors"]
-license = "MIT"
-description = "Satakunnan ammattikorkeakoulun (SAMK) opinnäytetyön asettelumalli."
-keywords = ["thesis", "opinnäytetyö", "samk", "finnish"]
+entrypoint = "src/lib.typ"
+authors = ["Mikko Tuomikoski"]
+license = "CC-BY-SA-3.0"
+description = "Satakunta University of Applied Sciences (SAMK) thesis template for Typst."
+repository = "https://github.com/Snoozyman/samk-templates"
+keywords = ["thesis", "opinnäytetyö", "samk", "template", "university", "applied-sciences"]
 categories = ["thesis"]
-compiler = "0.13.0"
+compiler = "0.15.0"
 
 [template]
 path = "template"

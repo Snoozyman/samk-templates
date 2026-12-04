@@ -1,2 +1,3 @@
 *.pdf
+.typst/
 .DS_Store

@@ -1,70 +1,154 @@
-# samk-thesis
+# SAMK Templates for Typst
 
-A Typst version of SAMK's (Satakunnan ammattikorkeakoulu) Word thesis template (`opinnaytetyo_asettelumalli.docx`).
+Typst templates matching the official Satakunta University of Applied Sciences (SAMK) Word templates:
+
+- **`thesis`**: matches the official `opinnaytetyo_asettelumalli.docx`
 
 ![Cover](thumbnail.png)
 
-## What it reproduces
+## Features
 
-| Word template | Typst |
-| --- | --- |
-| A4. Margins: top 2.5 cm, bottom 2.5 cm, left 4 cm, right 2.5 cm | `thesis` sets these automatically |
-| Cover: SAMK background art, top margin 15 cm, name, title (24 pt bold) and subtitle (18 pt), with the degree programme and year at the bottom | Built from `title`, `subtitle`, `authors`, `degree-programme` and `date` |
-| Abstract pages (Finnish and English) with the header block and an automatic page count | `abstract`, `keywords`, `abstract-en`, `keywords-en` |
-| Preface, table of contents and list of symbols and abbreviations, with no page numbers | `preface`, automatic outline, `abbreviations` |
-| Page numbers top right from the first text page; every page is counted, starting from the cover | automatic |
-| Body text: Arial 12, 1.5 line spacing, justified, hyphenated, a blank line between paragraphs | automatic |
-| Heading levels 1–3, numbered 1 / 1.1 / 1.1.1, with the template's spacing | `=`, `==`, `===` |
-| Table, figure (kuvio), picture (kuva) and program captions, each numbered separately: "Taulukko 1. …" above tables, below everything else | `figure(table(..))`, `kuvio(..)`, `figure(image(..))`, `ohjelma(```..```)` |
-| Equations numbered on the right, "(1)" | `$ ... $ <label>` |
-| Long quotation: 1 cm indent, single spacing | `#quote[...]` |
-| References and appendix headings: new page, no number | `#bibliography(..)`, `#show: liitteet` |
+- Matches the formatting of the official `opinnaytetyo_asettelumalli.docx`
+- Cover page with the SAMK background art (name, title, subtitle, degree programme, year)
+- Finnish and English abstract pages, with the page count filled in automatically
+- Optional preface (alkusanat) and list of symbols and abbreviations
+- Headings 1–3, numbered 1 / 1.1 / 1.1.1
+- Page numbers top right from the first text page; every page is counted, starting from the cover
+- Separately numbered tables (taulukko), figures (kuvio), pictures (kuva) and programs (ohjelma), with captions in the template's style
+- Numbered equations "(1)", 1 cm indented block quotations
+- APA bibliography; references and appendix headings start on a new page without numbers
+- Finnish cross-references in lowercase ("taulukko 1", "kaava (1)", "liite 1")
+- Finnish (`lang: "fi"`) and English (`lang: "en"`) labels
 
-In Finnish documents, cross-references come out in lowercase ("taulukko 1", "kuvio 2", "kaava (1)", "liite 1"). For an inflected form, put the word in brackets: `@kaupungit[taulukosta]` gives "taulukosta 1".
+## Repository Structure
 
-## Usage
-
-Install the package locally. Typst finds local packages in `{data-dir}/typst/packages/local/`, which on macOS is `~/Library/Application Support/typst/packages/local/`:
-
-```sh
-mkdir -p ~/Library/Application\ Support/typst/packages/local/samk-thesis
-ln -s ~/dev/samk-templates ~/Library/Application\ Support/typst/packages/local/samk-thesis/0.1.0
+```
+src/
+├── lib.typ          # Entry point: re-exports the templates
+├── thesis.typ       # Thesis template
+└── cover.svg        # SAMK cover background
+scripts/
+└── install.sh       # Install as a local Typst package (Linux & macOS)
+template/            # Template project (main.typ, refs.bib, kuva.svg)
 ```
 
-Then start a new thesis from the template:
+## Quick Start
 
-```sh
-typst init @local/samk-thesis:0.1.0 my-thesis
-cd my-thesis && typst watch main.typ
+### Install locally (Linux & macOS)
+
+You don't need to publish anything. Install the package locally with the bundled script:
+
+```bash
+git clone https://github.com/Snoozyman/samk-templates.git
+cd samk-templates
+bash scripts/install.sh
 ```
 
-For an accessible PDF (see Theseus's accessibility guidelines), compile with:
+This copies the package into Typst's local packages directory:
 
-```sh
+- macOS: `~/Library/Application Support/typst/packages/local/samk-templates/<version>`
+- Linux: `~/.local/share/typst/packages/local/samk-templates/<version>`
+
+The script also takes these options:
+
+- Re-run it after pulling updates.
+- `--uninstall` removes the package.
+- `--where` prints the install path.
+
+Then scaffold a new project:
+
+```bash
+typst init @local/samk-templates:0.1.0 my-thesis
+cd my-thesis
+typst compile main.typ
+```
+
+For a live preview while editing, use `typst watch main.typ`.
+
+For an accessible PDF (see the [Theseus accessibility guidelines](https://submissions.theseus.fi/saavutettavuusohjeet.htm)), compile with:
+
+```bash
 typst compile --pdf-standard ua-1 main.typ
 ```
 
-### Parameters
+## Usage
 
 ```typ
+#import "@local/samk-templates:0.1.0": *
+
 #show: thesis.with(
-  title: [..], subtitle: [..],          // subtitle is optional
-  title-en: [..], subtitle-en: [..],    // English abstract (optional)
-  authors: (first: "Etunimi", last: "Sukunimi"),   // or an array of these
-  degree-programme: "..", degree-programme-en: "..",
-  thesis-type: auto,                    // "Opinnäytetyö, AMK" / "Opinnäytetyö, ylempi AMK"
-  thesis-type-en: "Bachelor’s thesis",
+  title: [Opinnäytetyön nimi],
+  subtitle: [Mahdollinen alaotsikko],
+  authors: (first: "Maija", last: "Meikäläinen"),
+  degree-programme: "Tietojenkäsittelyn tutkinto-ohjelma",
   date: datetime(year: 2026, month: 6, day: 1),
-  lang: "fi",                           // "en" → English labels; only `abstract` is used
-  abstract: [..], keywords: (..),
-  abstract-en: [..], keywords-en: (..),
-  preface: none, abbreviations: none,   // optional pages
-  outline-depth: 3,
-  chapter-pagebreak: false,             // true → every main chapter starts on a new page
+  abstract: [Tiivistelmäteksti.],
+  keywords: ("avainsana", "toinen avainsana"),
+  abstract-en: [Abstract text.],
+  keywords-en: ("keyword", "another keyword"),
 )
+
+= Johdanto
+...
+
+#bibliography("refs.bib")
+
+#show: liitteet
+= Haastattelurunko
+...
 ```
 
-## Notes
+### Figures and cross-references
 
-- The fonts are Arial and Courier New. If they are not installed, Typst prints a warning and uses a fallback font.
-- `assets/cover.svg` is the SAMK cover art and logo taken from the original Word template. It is a SAMK trademark, so check SAMK's permission before publishing this package on Typst Universe.
+```typ
+#figure(table(..), caption: [..]) <t>     // Taulukko 1. (caption above)
+#kuvio(.., caption: [..]) <k>             // Kuvio 1.
+#figure(image("x.png"), caption: [..])    // Kuva 1.
+#ohjelma(```py ...```, caption: [..])     // Ohjelma 1.
+$ F = m a $ <f>                           // (1)
+
+@t → "taulukko 1", @t[taulukosta] → "taulukosta 1", @f → "kaava (1)"
+```
+
+## Parameters
+
+### `thesis`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `title` | content | `[Opinnäytetyön nimi]` | Thesis title |
+| `subtitle` | content\|none | `none` | Optional subtitle |
+| `title-en`, `subtitle-en` | content\|none | `none` | Title and subtitle for the English abstract (defaults to `title`/`subtitle`) |
+| `authors` | dict\|array | `(first: "Etunimi", last: "Sukunimi")` | Author, or an array of authors |
+| `degree-programme` | str | `"XXXN tutkinto-ohjelma"` | Degree programme |
+| `degree-programme-en` | str\|none | `none` | Degree programme on the English abstract |
+| `thesis-type` | str\|auto | `auto` | `"Opinnäytetyö, AMK"` or `"Opinnäytetyö, ylempi AMK"` |
+| `thesis-type-en` | str | `"Bachelor’s thesis"` | Or `"Master’s thesis"` |
+| `date` | datetime | today | Publication date; shown as "Kesäkuu 2026" |
+| `lang` | str | `"fi"` | `"fi"` or `"en"`. An English thesis uses only `abstract` |
+| `abstract`, `keywords` | content, array | `none`, `()` | Abstract and keywords |
+| `abstract-en`, `keywords-en` | content, array | `none`, `()` | English abstract and keywords (Finnish theses) |
+| `preface` | content\|none | `none` | Preface (alkusanat) page |
+| `abbreviations` | content\|none | `none` | List of symbols and abbreviations |
+| `outline-depth` | int | `3` | Table of contents depth |
+| `chapter-pagebreak` | bool | `false` | Start every main chapter on a new page |
+
+## Formatting Reference
+
+- **Font:** Arial 12pt; code in Courier New
+- **Line spacing:** 1.5 for body text, 1 for abstract, captions, tables, code, quotes and references
+- **Body margins:** L 4cm, R 2.5cm, T 2.5cm, B 2.5cm
+- **Cover margins:** T 15cm, B 1.5cm
+- **Heading 1:** 14pt uppercase, 60pt above, 36pt below
+- **Heading 2–3:** 12pt, 30pt above, 24pt below
+- **Tables:** 10pt, grey header row
+
+## Releasing
+
+Push a tag that matches the version in `typst.toml` (e.g. `v0.1.0`). The release workflow then attaches a package zip to a GitHub release.
+
+## License
+
+CC BY-SA 3.0. See [LICENSE](LICENSE).
+
+The SAMK logo and cover art in `src/cover.svg` come from SAMK's official Word template and remain SAMK's property.

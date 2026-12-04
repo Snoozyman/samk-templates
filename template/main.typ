@@ -1,4 +1,4 @@
-#import "@local/samk-thesis:0.1.0": *
+#import "@local/samk-templates:0.1.0": *
 
 #show: thesis.with(
   title: [Opinnäytetyön nimi],

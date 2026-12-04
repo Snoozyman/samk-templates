@@ -252,7 +252,7 @@
   page(
     margin: (top: 15cm, bottom: 1.5cm, left: 4cm, right: 2.5cm),
     background: place(top + left, dx: -1.066cm, dy: -1.091cm,
-      image("assets/cover.svg", width: 22.88cm)),
+      image("cover.svg", width: 22.88cm)),
   )[
     #set align(center)
     #set par(justify: false, leading: _lead-single, spacing: _lead-single)
