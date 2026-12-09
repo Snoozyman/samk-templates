@@ -16,7 +16,7 @@ Typst templates matching the official Satakunta University of Applied Sciences (
 - Page numbers top right from the first text page; every page is counted, starting from the cover
 - Separately numbered tables (taulukko), figures (kuvio), pictures (kuva) and programs (ohjelma), with captions in the template's style
 - Numbered equations "(1)", 1 cm indented block quotations
-- APA bibliography; references and appendix headings start on a new page without numbers
+- References in SAMK's own APA 7 style ([viittausohje](https://samk.finna.fi/themes/custom/files/samklahdeviittausohje.pdf), [reference guide](https://samk.finna.fi/themes/custom/files/samkreferenceguide.pdf)), in Finnish or English by `lang`; references and appendix headings start on a new page without numbers
 - Finnish cross-references in lowercase ("taulukko 1", "kaava (1)", "liite 1")
 - Finnish (`lang: "fi"`) and English (`lang: "en"`) labels
 
@@ -26,6 +26,7 @@ Typst templates matching the official Satakunta University of Applied Sciences (
 src/
 ├── lib.typ          # Entry point: re-exports the templates
 ├── thesis.typ       # Thesis template
+├── samk-apa.csl     # Citation style following SAMK's reference guide
 └── cover.svg        # SAMK cover background
 scripts/
 └── install.sh       # Install as a local Typst package (Linux & macOS)
@@ -132,6 +133,22 @@ $ F = m a $ <f>                           // (1)
 | `abbreviations` | content\|none | `none` | List of symbols and abbreviations |
 | `outline-depth` | int | `3` | Table of contents depth |
 | `chapter-pagebreak` | bool | `false` | Start every main chapter on a new page |
+| `csl-style` | str\|bytes | `"samk-apa.csl"` | Citation style: a built-in Typst style such as `"apa"`, or your own as `read("my.csl", encoding: none)` |
+
+### References
+
+Cite with `@key`, and give a page or section as written: `@chen2019[s. 40]`. When filling in `refs.bib`:
+
+- **Thesis type and school, `[video]`, `[tilasto]`:** put the text in square brackets after the title in `type`, e.g. `type = {AMK-opinnäytetyö, Satakunnan ammattikorkeakoulu}`.
+- **Repository, platform or site name** (Theseus, YouTube, Kyberturvallisuuskeskus): put it in `publisher`. Leave the publisher out when it is the same as the author.
+- **Standards and cards:** use the number as the author, e.g. `author = {{ISO 45001:2018}}`.
+- **Laws and decisions:** give the name and number as `title = {Kirjanpitolaki 1336/1997}`, with no author or date. They are cited without a year.
+- **"Haettu … osoitteesta":** this is printed whenever `urldate` is set and there is no DOI. Set it only when the guide asks for it, which is when there is no publication date or the content changes at the same address.
+
+Known gaps from Typst's citation engine:
+- Authors with the same surname get `2020a`/`2020b` where the guide uses initials.
+- English dated sources show `(2021, March 1a)`.
+- Bare-domain URLs gain a trailing slash.
 
 ## Formatting Reference
 

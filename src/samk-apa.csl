@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="display-and-sort" page-range-format="expanded">
+  <info>
+    <title>SAMK APA 7 (Satakunnan ammattikorkeakoulu)</title>
+    <title-short>SAMK APA</title-short>
+    <id>samk-apa</id>
+    <author>
+      <name>Mikko Tuomikoski</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <summary>SAMK's reference guide (APA 7 SAMK): APA 7 without hanging indent or italics. Finnish or English by the document language.</summary>
+    <rights license="https://opensource.org/licenses/MIT">MIT</rights>
+    <updated>2026-12-09T00:00:00+02:00</updated>
+  </info>
+
+  <!--
+    Follows "SAMKin lähdeviittausohje" (APA 7 SAMK, päivitetty 18.3.2025) and
+    its English version, "SAMK reference guide" (updated May 19, 2025).
+
+    The language follows the document (Typst: `set text(lang: ..)`):
+      fi  Meikäläinen, M. & Teikäläinen, T. (18.1.2018). ... Teoksessa R. Valli (toim.), ... (s. 92–116).
+          Haettu 1.10.2020 osoitteesta https://...
+      en  Doe, J., & Coe, C. (2018, January 18). ... In R. Valli (Ed.), ... (pp. 92–116).
+          Retrieved October 1, 2020, from https://...
+    Everything that differs by language lives in the two <locale> blocks; the
+    layout below is shared. (Typst's CSL engine treats <if locale=".."> as
+    always true, so the style doesn't branch on language.)
+
+    What SAMK changes from APA 7, and this style does:
+      - no hanging indent, nothing in italics
+      - Finnish: no comma before "&"
+      - all authors up to 20; past 20, the first 19, "...", and the last one
+      - full dates for frequently published sources (news, blog posts,
+        videos, social media, web pages, personal communications)
+      - laws and decisions are cited by name and number, without a year
+
+    Fields, as Typst reads a .bib file:
+      - The thing in [brackets] after the title is `type`: [video],
+        [tilasto], [AMK-opinnäytetyö, Satakunnan ammattikorkeakoulu].
+      - The publisher, repository (Theseus), platform (YouTube) or site name
+        goes in `publisher`. Leave it out when it is the same as the author.
+      - Standards and cards: the number as the author, e.g.
+        author = {{ISO 45001:2018}}.
+      - Laws and decisions: the name and number as the title, with no author
+        and no date, e.g. title = {Kirjanpitolaki 1336/1997}.
+      - "Haettu ... osoitteesta" / "Retrieved ..., from" appears whenever an
+        access date (urldate) is given and there is no DOI. Give one only when
+        the guide asks for it: no publication date, or content that changes at
+        the same address.
+      - Typst prints a citation's supplement as written: @key[s. 23].
+
+    Known limits (Typst's CSL engine, as of Typst 0.15):
+      - A title ending in "?" or "!" gets a full stop after it ("väärin?.");
+        the engine doesn't merge the punctuation. A show rule on the
+        bibliography in the template can.
+      - Namesakes get a year suffix, "(Meikäläinen, 2020a)", where the guide
+        uses initials, "(Meikäläinen, M., 2020)". See <citation>.
+      - English dated sources put the suffix after the day, "(2021, March 1a)".
+      - Bare-domain URLs gain a trailing slash: https://www.ellibslibrary.com/
+      - Particles follow the Finnish guide: "Gogh, V. van" (English: van Gogh).
+  -->
+
+  <locale xml:lang="fi">
+    <terms>
+      <term name="and">&amp;</term>
+      <term name="et-al">ym.</term>
+      <term name="in">Teoksessa</term>
+      <term name="accessed">Haettu</term>
+      <term name="from">osoitteesta</term>
+      <term name="no date" form="short">n.d.</term>
+      <term name="edition" form="short">painos</term>
+      <term name="editor" form="short">
+        <single>toim.</single>
+        <multiple>toim.</multiple>
+      </term>
+      <term name="page" form="short">
+        <single>s.</single>
+        <multiple>s.</multiple>
+      </term>
+    </terms>
+    <!-- Publication date: 18.1.2018 -->
+    <date form="text">
+      <date-part name="day" form="numeric" suffix="." range-delimiter="–"/>
+      <date-part name="month" form="numeric" suffix="." range-delimiter="–"/>
+      <date-part name="year" range-delimiter="–"/>
+    </date>
+    <!-- Access date: Haettu 1.10.2020 osoitteesta -->
+    <date form="numeric">
+      <date-part name="day" form="numeric" suffix="."/>
+      <date-part name="month" form="numeric" suffix="."/>
+      <date-part name="year"/>
+    </date>
+  </locale>
+
+  <locale xml:lang="en">
+    <terms>
+      <!-- Typst joins the last name with no space before this term, which
+           gives APA's "Doe, J., & Coe, C." -->
+      <term name="and">, &amp;</term>
+      <term name="et-al">et al.</term>
+      <term name="in">In</term>
+      <term name="accessed">Retrieved</term>
+      <term name="from">from</term>
+      <term name="no date" form="short">n.d.</term>
+      <term name="edition" form="short">ed.</term>
+      <term name="editor" form="short">
+        <single>Ed.</single>
+        <multiple>Eds.</multiple>
+      </term>
+      <term name="page" form="short">
+        <single>p.</single>
+        <multiple>pp.</multiple>
+      </term>
+    </terms>
+    <!-- Publication date: 2018, January 18 -->
+    <date form="text">
+      <date-part name="year" range-delimiter="–"/>
+      <date-part name="month" prefix=", " range-delimiter="–"/>
+      <date-part name="day" prefix=" " range-delimiter="–"/>
+    </date>
+    <!-- Access date: Retrieved October 1, 2020, from -->
+    <date form="numeric">
+      <date-part name="month" suffix=" "/>
+      <date-part name="day" suffix=", "/>
+      <date-part name="year" suffix=","/>
+    </date>
+  </locale>
+
+  <!-- ===== Names ===== -->
+
+  <!-- Without an author, the editor leads; without either, the title
+       (handled in the layouts, not in <substitute>). -->
+  <macro name="author-bib">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="never" initialize-with=". " name-as-sort-order="all" sort-separator=", "/>
+      <substitute>
+        <names variable="editor">
+          <name and="text" delimiter=", " delimiter-precedes-last="never" initialize-with=". " name-as-sort-order="all" sort-separator=", "/>
+          <label form="short" prefix=" (" suffix=")"/>
+        </names>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-cite">
+    <choose>
+      <if variable="author editor" match="any">
+        <names variable="author">
+          <name and="symbol" delimiter=", " delimiter-precedes-last="never" form="short" initialize-with=". " name-as-sort-order="all" sort-separator=", "/>
+          <substitute>
+            <names variable="editor"/>
+          </substitute>
+        </names>
+      </if>
+      <else>
+        <text variable="title" form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="author-sort">
+    <choose>
+      <if variable="author editor" match="any">
+        <names variable="author">
+          <name name-as-sort-order="all" sort-separator=", " delimiter=", "/>
+          <substitute>
+            <names variable="editor"/>
+          </substitute>
+        </names>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== Titles ===== -->
+
+  <!-- "(5. painos)", "(4th ed.)", or the edition as written:
+       "(uudistettu laitos)", "(Fifth edition, global edition)". -->
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- "Title (edition) [type]". A chapter's edition goes with the book. -->
+  <macro name="title-bib">
+    <group delimiter=" ">
+      <text variable="title"/>
+      <choose>
+        <if type="chapter entry-encyclopedia entry-dictionary" match="none">
+          <text macro="edition" prefix="(" suffix=")"/>
+          <choose>
+            <if type="patent">
+              <text variable="number" prefix="(" suffix=")"/>
+            </if>
+          </choose>
+        </if>
+      </choose>
+      <text variable="genre" prefix="[" suffix="]"/>
+    </group>
+  </macro>
+
+  <!-- ===== Dates ===== -->
+
+  <!-- Books, chapters, theses, reports and journal articles carry the year;
+       everything else the full date when it is known. -->
+  <macro name="date-bib">
+    <choose>
+      <if variable="issued">
+        <group>
+          <choose>
+            <if type="book chapter thesis report entry-encyclopedia entry-dictionary" match="any">
+              <date variable="issued">
+                <date-part name="year" range-delimiter="–"/>
+              </date>
+            </if>
+            <!-- A .bib newspaper is a journal article without volume or issue. -->
+            <else-if type="article-journal">
+              <choose>
+                <if variable="volume issue" match="any">
+                  <date variable="issued">
+                    <date-part name="year" range-delimiter="–"/>
+                  </date>
+                </if>
+                <else>
+                  <date variable="issued" form="text"/>
+                </else>
+              </choose>
+            </else-if>
+            <else>
+              <date variable="issued" form="text"/>
+            </else>
+          </choose>
+          <text variable="year-suffix"/>
+        </group>
+      </if>
+      <else>
+        <group delimiter="-">
+          <text term="no date" form="short"/>
+          <text variable="year-suffix"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="date-cite">
+    <choose>
+      <if variable="issued">
+        <group>
+          <date variable="issued">
+            <date-part name="year" range-delimiter="–"/>
+          </date>
+          <text variable="year-suffix"/>
+        </group>
+      </if>
+      <else>
+        <group delimiter="-">
+          <text term="no date" form="short"/>
+          <text variable="year-suffix"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== Where it was published ===== -->
+
+  <!-- "Teoksessa R. Valli (toim.), Kirjan nimi (5. painos, s. 92–116)" -->
+  <macro name="container-book">
+    <group delimiter=" ">
+      <text term="in" text-case="capitalize-first"/>
+      <group delimiter=", ">
+        <names variable="editor">
+          <name and="text" delimiter=", " delimiter-precedes-last="never" initialize-with=". "/>
+          <label form="short" prefix=" (" suffix=")"/>
+        </names>
+        <group delimiter=" ">
+          <text variable="container-title"/>
+          <group delimiter=", " prefix="(" suffix=")">
+            <text macro="edition"/>
+            <group delimiter=" ">
+              <label variable="page" form="short"/>
+              <text variable="page"/>
+            </group>
+          </group>
+        </group>
+      </group>
+    </group>
+  </macro>
+
+  <!-- "Matkailututkimus, 15(1), 93–96", "Defensor Legis, (3), 437–444",
+       "Yle Uutiset". Pages go without "s." / "pp.". -->
+  <macro name="container-periodical">
+    <group delimiter=", ">
+      <text variable="container-title"/>
+      <group>
+        <text variable="volume"/>
+        <text variable="issue" prefix="(" suffix=")"/>
+      </group>
+      <text variable="page"/>
+    </group>
+  </macro>
+
+  <macro name="source">
+    <group delimiter=". ">
+      <choose>
+        <if variable="container-title">
+          <choose>
+            <if type="chapter entry-encyclopedia entry-dictionary paper-conference" match="any">
+              <text macro="container-book"/>
+            </if>
+            <else>
+              <text macro="container-periodical"/>
+            </else>
+          </choose>
+        </if>
+      </choose>
+      <text variable="publisher"/>
+      <group delimiter=", ">
+        <text variable="event-title"/>
+        <text variable="event-place"/>
+      </group>
+    </group>
+  </macro>
+
+  <!-- DOI first, then the address (URN or URL). No full stop after it. -->
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <group delimiter=" ">
+          <group delimiter=" ">
+            <text term="accessed" text-case="capitalize-first"/>
+            <date variable="accessed" form="numeric"/>
+            <text term="from"/>
+          </group>
+          <text variable="URL"/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- ===== Citation ===== -->
+
+  <!-- No disambiguate-add-givenname: Typst's CSL engine then drops the
+       initials from the reference list ("Meikäläinen. (2020)"), with the
+       built-in "apa" style too. Namesakes get a year suffix instead. -->
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <sort>
+      <key macro="author-sort"/>
+      <key variable="issued"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <!-- Laws and decisions, and anything with neither author nor date:
+             "(Kirjanpitolaki 1336/1997, 3 luku 9 §)", without a year. -->
+        <choose>
+          <if type="legislation legal_case bill regulation treaty" match="any">
+            <text variable="title" form="short"/>
+          </if>
+          <else-if variable="author editor issued" match="none">
+            <text variable="title" form="short"/>
+          </else-if>
+          <else>
+            <text macro="author-cite"/>
+            <text macro="date-cite"/>
+          </else>
+        </choose>
+        <group delimiter=" ">
+          <label variable="locator" form="short"/>
+          <text variable="locator"/>
+        </group>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- ===== Bibliography ===== -->
+
+  <bibliography et-al-min="21" et-al-use-first="19" et-al-use-last="true">
+    <sort>
+      <key macro="author-sort"/>
+      <key variable="issued"/>
+      <key variable="title"/>
+    </sort>
+    <layout>
+      <group delimiter=" ">
+        <choose>
+          <if type="legislation legal_case bill regulation treaty" match="any">
+            <group delimiter=". " suffix=".">
+              <text variable="title"/>
+              <text macro="source"/>
+            </group>
+          </if>
+          <else-if variable="author editor issued" match="none">
+            <group delimiter=". " suffix=".">
+              <text variable="title"/>
+              <text macro="source"/>
+            </group>
+          </else-if>
+          <!-- Decided here, before anything renders: once the editor stands
+               in for the author, later tests see it as empty. -->
+          <else-if variable="author editor" match="any">
+            <text macro="author-bib" suffix="."/>
+            <text macro="date-bib" prefix="(" suffix=")."/>
+            <group delimiter=". " suffix=".">
+              <text macro="title-bib"/>
+              <text macro="source"/>
+            </group>
+          </else-if>
+          <else>
+            <!-- No author: the title leads the entry. -->
+            <text variable="title" suffix="."/>
+            <text macro="date-bib" prefix="(" suffix=")."/>
+            <group delimiter=". " suffix=".">
+              <text variable="genre" prefix="[" suffix="]"/>
+              <text macro="source"/>
+            </group>
+          </else>
+        </choose>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

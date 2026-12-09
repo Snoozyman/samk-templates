@@ -121,6 +121,7 @@
   abbreviations: none,
   outline-depth: 3,
   chapter-pagebreak: false,
+  csl-style: "samk-apa.csl",
   body,
 ) = {
   assert(lang in _strings, message: "lang must be \"fi\" or \"en\"")
@@ -217,10 +218,19 @@
   set list(indent: 0.6cm, body-indent: 0.5em)
   set enum(indent: 0.6cm, body-indent: 0.5em)
 
-  // Lähdeluettelo: riviväli 1, vasen tasaus, väli 12 pt
-  set bibliography(style: "apa", title: t.references)
+  // Lähdeluettelo: riviväli 1, vasen tasaus, väli 12 pt. Tyyli on SAMKin
+  // viittausohjeen mukainen (samk-apa.csl); merkkijono on paketin tiedosto
+  // tai Typstin sisäänrakennettu tyyli, oma tyyli annetaan tavuina:
+  // `csl-style: read("oma.csl", encoding: none)`.
+  set bibliography(style: csl-style, title: t.references)
   show bibliography: set par(justify: false, leading: _lead-single, spacing: 12pt)
   show bibliography: set block(spacing: 12pt)
+  // Typstin CSL-moottori ei yhdistä välimerkkejä: "väärin?. " → "väärin? ".
+  // Vain välilyönnin tai merkinnän lopun edellä, jotta URLit säilyvät.
+  show bibliography: it => {
+    show regex("[?!]\.(\s|$)") : m => m.text.first() + m.text.slice(2)
+    it
+  }
 
   // Suomenkielisessä tekstissä viittaukset pienellä: "taulukko 1", "kuvio 2"
   show ref: it => {
