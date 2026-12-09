@@ -59,7 +59,7 @@ The script also takes these options:
 Then scaffold a new project:
 
 ```bash
-typst init @local/samk-templates:0.1.0 my-thesis
+typst init @local/samk-templates:0.2.0 my-thesis
 cd my-thesis
 typst compile main.typ
 ```
@@ -75,7 +75,7 @@ typst compile --pdf-standard ua-1 main.typ
 ## Usage
 
 ```typ
-#import "@local/samk-templates:0.1.0": *
+#import "@local/samk-templates:0.2.0": *
 
 #show: thesis.with(
   title: [Opinnäytetyön nimi],
@@ -162,7 +162,7 @@ Known gaps from Typst's citation engine:
 
 ## Releasing
 
-Push a tag that matches the version in `typst.toml` (e.g. `v0.1.0`). The release workflow then attaches a package zip to a GitHub release.
+Push a tag that matches the version in `typst.toml` (e.g. `v0.2.0`). The release workflow then attaches a package zip to a GitHub release.
 
 ## License
 
